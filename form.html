@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Анкета — AJAX POST</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 0 16px;
+        }
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            margin-top: 16px;
+            padding: 10px 18px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        #status {
+            margin-top: 18px;
+            padding: 12px;
+            border-radius: 6px;
+            background: #eef8ee;
+            color: #1b5e20;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2>Анкета (відправка через AJAX)</h2>
+
+    <form id="ajaxForm" method="POST">
+        <label for="name">Ім'я:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="group">Група:</label>
+        <input type="text" id="group" name="group" required>
+
+        <label for="comment">Коментар:</label>
+        <textarea id="comment" name="comment" rows="3"></textarea>
+
+        <button type="submit">Надіслати</button>
+    </form>
+
+    <div id="status"></div>
+
+    <script>
+        document.getElementById("ajaxForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            var formData = new FormData(this);
+            var xhr = new XMLHttpRequest();
+
+            xhr.onreadystatechange = function() {
+                if (this.readyState === 4 && this.status === 200) {
+                    document.getElementById("status").innerText = this.responseText;
+                    document.getElementById("ajaxForm").reset();
+                }
+            };
+
+            xhr.open("POST", "submit.php", true);
+            xhr.send(formData);
+        });
+    </script>
+</body>
+</html>
